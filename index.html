@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>One tiny question 💙</title>
+
+  <style>
+    :root{
+      --sky1:#dff4ff;
+      --sky2:#fff7fb;
+      --ink:#1c2b3a;
+      --card:#ffffffcc;
+      --accent:#4bb6ff;
+      --shadow: 0 18px 40px rgba(20,40,60,.18);
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      min-height:100svh;
+      background:
+        radial-gradient(900px 500px at 15% 15%, #ffffff 0%, transparent 60%),
+        radial-gradient(800px 500px at 85% 20%, #ffffff 0%, transparent 55%),
+        linear-gradient(160deg, var(--sky1), var(--sky2));
+      overflow:hidden;
+    }
+
+    .wrap{
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+
+    .card{
+      width:min(760px, 94vw);
+      background:var(--card);
+      border-radius:28px;
+      padding:24px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+      text-align:center;
+    }
+
+    .top{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .char{
+      width:130px;
+      height:130px;
+      border-radius:26px;
+      background:#fff;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }
+
+    .char img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(22px, 3.4vw, 34px);
+    }
+
+    .sub{
+      margin-top:6px;
+      font-size:15px;
+      opacity:.85;
+    }
+
+    .question{
+      margin-top:20px;
+    }
+
+    .pill{
+      display:inline-flex;
+      padding:8px 14px;
+      border-radius:999px;
+      background:#fff;
+      font-size:14px;
+      margin-bottom:10px;
+    }
+
+    .arena{
+      margin-top:18px;
+      position:relative;
+      height:200px;
+      border-radius:22px;
+      background: rgba(255,255,255,.6);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+    }
+
+    button{
+      border:0;
+      border-radius:18px;
+      padding:14px 18px;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    .yes{
+      background: linear-gradient(135deg, #4bb6ff, #7bd1ff);
+    }
+
+    .no{
+      background: linear-gradient(135deg, #ffd1e2, #ffe7f0);
+    }
+
+    .miniNote{
+      margin-top:12px;
+      text-align:center;
+      font-size:13px;
+      opacity:.75;
+    }
+
+    /* MODALS */
+    .modalBack{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.35);
+      display:none;
+      place-items:center;
+    }
+
+    .modal{
+      background:#fff;
+      padding:22px;
+      border-radius:24px;
+      text-align:center;
+      width:min(520px, 90vw);
+    }
+
+    .badge{
+      display:inline-flex;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#e6f4ff;
+      margin-bottom:10px;
+      font-weight:700;
+    }
+
+    .close{
+      margin-top:12px;
+      padding:10px 14px;
+      border-radius:14px;
+      background:#eee;
+      font-weight:700;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="wrap">
+  <section class="card">
+
+    <div class="top">
+      <div class="char">
+        <img src="cinnamoroll.png" alt="Cinnamoroll">
+      </div>
+      <div>
+        <h1 id="headline">Hey you… quick question 💙</h1>
+        <p class="sub" id="subline">Cinnamoroll has been practicing courage all day just to ask this.</p>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="pill" id="statusPill">☁️ Mission: get a “YES” (gently)</div>
+      <h1 id="questionText">Karoline… will you be my Valentine? 💙</h1>
+    </div>
+
+    <div class="arena">
+      <button class="yes" id="yesBtn">Yes 💙</button>
+      <button class="no" id="noBtn">No 🙈</button>
+    </div>
+
+    <p class="miniNote" id="miniNote">Music starts when you press “Yes”. 🎵</p>
+
+  </section>
+</main>
+
+<!-- YES MODAL -->
+<div class="modalBack" id="modalBack">
+  <div class="modal">
+    <div class="badge">🎀 Accepted by Cinnamoroll</div>
+    <h2>Karoline, I love you 💙</h2>
+    <p>You make my world better every day.</p>
+    <button class="close" id="closeBtn">Close</button>
+  </div>
+</div>
+
+<!-- SAD MODAL -->
+<div class="modalBack" id="sadBack">
+  <div class="modal">
+    <div class="badge">😢 Cinnamoroll is sad</div>
+    <img src="cinnamoroll_sad.gif" style="width:160px;border-radius:18px;">
+    <p>You can still press <b>Yes</b> anytime 💙</p>
+    <button class="close" id="sadCloseBtn">Close</button>
+  </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="sadMusic">
+  <source src="sad.mp3" type="audio/mpeg">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const modalBack = document.getElementById("modalBack");
+  const sadBack = document.getElementById("sadBack");
+  const closeBtn = document.getElementById("closeBtn");
+  const sadCloseBtn = document.getElementById("sadCloseBtn");
+  const bgMusic = document.getElementById("bgMusic");
+  const sadMusic = document.getElementById("sadMusic");
+
+  const noLines = [
+    "No 🙈",
+    "Wait… no? 🥺",
+    "Are you sure? 😳",
+    "Cinna is sad ☁️💔",
+    "I’ll be extra nice 😇",
+    "I made you a playlist 🎧",
+    "Okay… last chance 😭",
+    "YES is right there 👉💙"
+  ];
+
+  let noCount = 0;
+  let sadPopupShown = false;
+
+  noBtn.addEventListener("click", () => {
+    noCount++;
+    const newText = noLines[Math.min(noCount, noLines.length - 1)];
+    noBtn.textContent = newText;
+
+    // 🔔 Sad popup + music ONLY ONCE at "Cinna is sad"
+    if (newText === "Cinna is sad ☁️💔" && !sadPopupShown) {
+      sadPopupShown = true;
+      sadBack.style.display = "grid";
+      try {
+        sadMusic.currentTime = 0;
+        sadMusic.play();
+      } catch {}
+    }
+  });
+
+  yesBtn.addEventListener("click", async () => {
+    try { await bgMusic.play(); } catch {}
+    confetti({ particleCount: 150, spread: 80 });
+    modalBack.style.display = "grid";
+  });
+
+  closeBtn.onclick = () => modalBack.style.display = "none";
+
+  sadCloseBtn.onclick = () => {
+    sadBack.style.display = "none";
+    sadMusic.pause();
+    sadMusic.currentTime = 0;
+  };
+
+  modalBack.onclick = e => {
+    if(e.target === modalBack) modalBack.style.display = "none";
+  };
+
+  sadBack.onclick = e => {
+    if(e.target === sadBack){
+      sadBack.style.display = "none";
+      sadMusic.pause();
+      sadMusic.currentTime = 0;
+    }
+  };
+</script>
+
+</body>
+</html>
